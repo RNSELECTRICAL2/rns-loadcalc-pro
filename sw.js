@@ -1,7 +1,8 @@
-const cacheName = "rns-loadcalc-2.1";
+const cacheName = "rns-loadcalc-electrical-tools-preview-1";
 const base = self.registration.scope;
 const assets = ["./", "./index.html", "./manifest.webmanifest",
-  "./icon-180.png", "./icon-192.png", "./icon-512.png", "./logo-rns.jpg"];
+  "./icon-180.png", "./icon-192.png", "./icon-512.png", "./logo-rns.jpg",
+  "./inspections.js", "./tools.js", "./onedrive.js"];
 const urls = new Set(assets.map(path => new URL(path, base).href));
 
 self.addEventListener("install", event => {

@@ -1,4 +1,13 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#101216"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-180.png"><title>RNS LoadCalc PRO 2.1</title><style> *{box-sizing:border-box}body{margin:0;background:#101216;color:#f4f4f4;font:16px -apple-system,BlinkMacSystemFont,Arial,sans-serif}main{max-width:680px;margin:auto;padding:20px}header{padding:20px 0}h1{font-size:32px;margin:8px 0;color:#e9bd62}h2{font-size:18px;margin:0 0 16px}small,p{color:#b9bdc5;line-height:1.5}section{background:#1b1e25;border:1px solid #34363e;border-radius:18px;padding:18px;margin:14px 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}label{display:block;font-size:13px;color:#c5c8ce}input,select,button{font:inherit;border-radius:10px;padding:12px;border:1px solid #484b54;background:#111318;color:white;width:100%;margin-top:6px}input[type=checkbox]{width:24px;height:24px;accent-color:#e9bd62;margin:0}.item{display:grid;grid-template-columns:26px 1fr 86px;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #34363e}.item input[type=number]{padding:9px;margin:0}.metric{background:#111318;border-radius:12px;padding:12px}.metric strong{display:block;font-size:27px;color:#e9bd62;margin-top:6px}.bar{height:10px;background:#383b42;border-radius:10px;overflow:hidden}.bar i{display:block;height:100%;background:#e9bd62}button{background:#e9bd62;color:#141414;font-weight:700;border:0;min-height:48px}button.secondary{background:#30343c;color:white}#warning{color:#ffd18a}textarea{width:100%;background:#111318;color:white;border:1px solid #484b54;border-radius:10px;padding:10px;font:inherit} #report{display:none}
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#101216"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-180.png"><title>RNS Electrical Tools PRO</title><style> *{box-sizing:border-box}body{margin:0;background:#101216;color:#f4f4f4;font:16px -apple-system,BlinkMacSystemFont,Arial,sans-serif}main{max-width:680px;margin:auto;padding:20px}header{padding:20px 0}h1{font-size:32px;margin:8px 0;color:#e9bd62}h2{font-size:18px;margin:0 0 16px}small,p{color:#b9bdc5;line-height:1.5}section{background:#1b1e25;border:1px solid #34363e;border-radius:18px;padding:18px;margin:14px 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}label{display:block;font-size:13px;color:#c5c8ce}input,select,button{font:inherit;border-radius:10px;padding:12px;border:1px solid #484b54;background:#111318;color:white;width:100%;margin-top:6px}input[type=checkbox]{width:24px;height:24px;accent-color:#e9bd62;margin:0}.item{display:grid;grid-template-columns:26px 1fr 86px;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #34363e}.item input[type=number]{padding:9px;margin:0}.metric{background:#111318;border-radius:12px;padding:12px}.metric strong{display:block;font-size:27px;color:#e9bd62;margin-top:6px}.bar{height:10px;background:#383b42;border-radius:10px;overflow:hidden}.bar i{display:block;height:100%;background:#e9bd62}button{background:#e9bd62;color:#141414;font-weight:700;border:0;min-height:48px}button.secondary{background:#30343c;color:white}#warning{color:#ffd18a}textarea{width:100%;background:#111318;color:white;border:1px solid #484b54;border-radius:10px;padding:10px;font:inherit} #report{display:none}
+[hidden]{display:none!important}
+main{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right));padding-bottom:max(20px,env(safe-area-inset-bottom))}
+input,select,textarea{min-width:0;font-size:16px}
+.grid>*{min-width:0}label:has(input[type=checkbox]){display:flex;gap:8px;align-items:flex-start;margin:10px 0}
+input[type=checkbox]{flex:none}button{cursor:pointer}
+.item>span{overflow-wrap:anywhere}.item .remove-item{grid-column:2/-1;margin:0;min-height:44px}
+nav a{color:#e9bd62;display:inline-block;padding:10px 8px 10px 0}
+@media(max-width:480px){main{padding-top:max(10px,env(safe-area-inset-top))}section{padding:12px}.grid{grid-template-columns:1fr}.metrics{grid-template-columns:1fr 1fr}.metric strong{font-size:21px}.item{grid-template-columns:24px minmax(0,1fr) minmax(65px,85px)}}
+
 @page{size:letter portrait;margin:0.55in}
 @media print{
   body{background:#fff;color:#161616;font:10pt/1.35 Arial,sans-serif}
@@ -12,11 +21,32 @@
   #report th:last-child,#report td:last-child{text-align:right;width:29%}
   #report tr,#report .signature{break-inside:avoid}
   #report .signature{margin-top:23pt;border-top:1px solid #444;padding-top:4pt;width:75%}
-}</style></head><body><main><header><small>⚡ RNS ELECTRICAL SOLUTIONS PR</small><h1>LoadCalc PRO 2.1</h1><small>Estimador residencial</small></header><section><h2>01 / Datos de la propiedad</h2><label>Cliente o referencia<input id="client" autocomplete="off" placeholder="Nombre o expediente"></label>
+}</style></head><body><main><header><small>⚡ RNS ELECTRICAL SOLUTIONS PR</small><h1>Electrical Tools PRO</h1><small>Cálculo residencial y herramientas eléctricas</small></header>
+<nav aria-label="Ir a"><a href="#history">Expedientes</a><a href="#residential">Carga residencial</a><a href="#electrical-tools">Herramientas</a><a href="./certificaciones/">Certificaciones y censos LUMA</a></nav>
+<section id="history">
+<h2>Expedientes de clientes</h2>
+<p id="inspectionId">Borrador sin guardar</p>
+<div class="grid"><button id="saveInspection">Guardar inspección</button><button class="secondary" id="newInspection">Nueva inspección</button></div>
+<label>Buscar por cliente, dirección o número<input id="historyFilter" type="search" autocomplete="off"></label>
+<label>Inspecciones guardadas<select id="historySelect"></select></label>
+<button class="secondary" id="openInspection">Abrir inspección</button>
+<div class="grid"><button class="secondary" id="exportInspections">Exportar respaldo / OneDrive</button>
+<label>Importar respaldo<input id="importInspections" type="file" accept="application/json,.json"></label></div>
+<details id="cloudBackup">
+<summary>Copia directa a OneDrive personal</summary>
+<p>Conecta una aplicación registrada en Microsoft Entra. Después podrás enviar los JSON con clientes, inspecciones y certificaciones a la carpeta privada de la aplicación en OneDrive.</p>
+<label>Identificador público de aplicación<input id="oneDriveClient" autocomplete="off" spellcheck="false"></label>
+<div class="grid"><button class="secondary" id="connectOneDrive">Conectar en Microsoft</button>
+<button class="secondary" id="uploadOneDrive" disabled>Subir respaldos a OneDrive</button></div>
+<p id="oneDriveStatus" role="status"></p>
+</details>
+<p id="historyStatus" role="status"></p>
+</section><section id="residential"><h2>Datos de la propiedad</h2><label>Cliente o referencia<input id="client" autocomplete="off" placeholder="Nombre o expediente"></label>
 <label>Dirección de la propiedad<input id="address" autocomplete="off"></label>
 <label>Fecha de inspección<input id="inspectionDate" type="date"></label>
 <label>Edición NEC aplicable al expediente<select id="edition"><option value="">Por confirmar</option><option value="2017">2017</option><option value="other">Otra edición</option></select></label>
-<label><input id="eligibleSupply" type="checkbox"> Toda la carga de una vivienda individual se sirve mediante un solo juego de conductores de tres hilos con ampacidad de al menos 100 A, en configuración 120/240 V o 208Y/120 V.</label><div class="grid"><label>Área (pies²)<input id="area" type="number" min="0" step="any" value="1200"></label><label>Servicio (A)<select id="service"><option>60</option><option selected>100</option><option>125</option><option>150</option><option>200</option><option>400</option></select></label><label>Voltaje entre líneas<select id="voltage"><option>240</option><option>208</option></select></label><label>Factor de potencia estimado<input id="fp" type="number" min="0.1" max="1" step="0.01" value="0.95"></label><label>Circuitos pequeños de cocina<input id="kitchen" type="number" min="2" step="1" value="2"></label><label>Circuitos de lavandería<input id="laundry" type="number" min="0" step="1" value="1"></label><label>¿Se exige circuito de lavandería?<select id="laundryRequired"><option value="yes">Sí</option><option value="no">No, aplica una excepción</option></select></label></div><p>Verifica los circuitos mínimos exigidos por el NEC aplicable.</p></section><section><h2>02 / Enseres instalados</h2><small>Marca los equipos y modifica los VA según su placa. Incluye las cargas aplicables de placa, enseres de circuito dedicado y motores fuera de climatización. Evita duplicar cargas ya incluidas.</small><label><input id="hasEV" type="checkbox"> El expediente incluye un equipo de carga de vehículos eléctricos (EVSE).</label><div id="items"></div><button class="secondary" id="add">+ Añadir equipo fijo</button></section><section><h2>03 / Climatización</h2><small>Introduce cantidad y VA de entrada por unidad de aire acondicionado independiente. Usa los campos de la bomba de calor para una unidad reversible.</small><div id="air"></div><div class="grid">
+<label>Método de cálculo<select id="method"><option value="optional">Opcional · 220.82</option><option value="standard">Estándar · Parte III</option></select></label>
+<label id="optionalSupply"><input id="eligibleSupply" type="checkbox"> Toda la carga de una vivienda individual se sirve mediante un solo juego de conductores de tres hilos con ampacidad de al menos 100 A, en configuración 120/240 V o 208Y/120 V.</label><div class="grid"><label>Área (pies²)<input id="area" type="number" min="0" step="any" value="1200"></label><label>Servicio (A)<select id="service"><option>60</option><option selected>100</option><option>125</option><option>150</option><option>200</option><option>400</option></select></label><label>Voltaje entre líneas<select id="voltage"><option>240</option><option>208</option></select></label><label>Factor de potencia estimado<input id="fp" type="number" min="0.1" max="1" step="0.01" value="0.95"></label><label>Circuitos pequeños de cocina<input id="kitchen" type="number" min="2" step="1" value="2"></label><label>Circuitos de lavandería<input id="laundry" type="number" min="0" step="1" value="1"></label><label>¿Se exige circuito de lavandería?<select id="laundryRequired"><option value="yes">Sí</option><option value="no">No, aplica una excepción</option></select></label></div><p>Verifica los circuitos mínimos exigidos por el NEC aplicable.</p></section><section id="optionalEquipment"><h2>Enseres instalados</h2><small>Marca los equipos y modifica los VA según su placa. Incluye las cargas aplicables de placa, enseres de circuito dedicado y motores fuera de climatización. Evita duplicar cargas ya incluidas.</small><label><input id="hasEV" type="checkbox"> El expediente incluye un equipo de carga de vehículos eléctricos (EVSE).</label><div id="items"></div><button class="secondary" id="add">+ Añadir equipo fijo</button></section><section id="optionalClimate"><h2>Climatización</h2><small>Introduce cantidad y VA de entrada por unidad de aire acondicionado independiente. Usa los campos de la bomba de calor para una unidad reversible.</small><div id="air"></div><div class="grid">
 <label>Sistema de calefacción<select id="heatMode">
 <option value="">Selecciona si hay calefacción</option>
 <option value="central">Central o menos de 4 unidades independientes</option>
@@ -31,14 +61,34 @@
 <label>Compresor de la bomba en modo calefacción (VA)<input id="compressor" type="number" min="0" step="any" value="0"></label>
 </div>
 <label><input id="hvacExclusive" type="checkbox"> Confirmo que las cargas de refrigeración y calefacción comparadas no operan simultáneamente.</label>
-<p>Registra los VA de la bomba de calor en cada modo. Usa la opción de bloqueo solo si el equipo impide que el compresor y la resistencia auxiliar operen juntos.</p></section><section><h2>04 / Resultados</h2><div class="grid"><div class="metric"><small>Carga conectada</small><strong id="connected"></strong></div><div class="metric"><small>Demanda estimada</small><strong id="demand"></strong></div><div class="metric"><small>kW estimados</small><strong id="kw"></strong></div><div class="metric"><small>Corriente equivalente</small><strong id="amps"></strong></div></div><p id="capacity"></p><div class="bar"><i id="bar"></i></div><p id="warning"></p><label>Resumen de cálculo<textarea id="summary" rows="5" readonly></textarea></label><label>Observaciones<textarea id="notes" rows="3"></textarea></label><button id="copy">Copiar resultados</button><button class="secondary" onclick="window.print()">Imprimir / guardar PDF</button><button class="secondary" id="reset">Nueva inspección</button></section><p>La referencia y las cargas de la inspección se guardan en este navegador. Para retirarlas de este dispositivo, selecciona Nueva inspección.</p><p>Estimación residencial según NEC 2017, 220.82: primeros 10 kVA al 100%, excedente al 40%, más climatización aplicable. Solo para viviendas elegibles con servicio de al menos 100 A. Verifica cargas de placa, requisitos de calefacción, motores, balance de líneas y edición del NEC. No constituye una certificación ni determina el suministro de LUMA. El FP es supuesto, no medido.</p><small id="status"></small></main>
+<p>Registra los VA de la bomba de calor en cada modo. Usa la opción de bloqueo solo si el equipo impide que el compresor y la resistencia auxiliar operen juntos.</p></section><section id="standardInputs" hidden>
+<h2>Método estándar · cargas adicionales evaluadas</h2>
+<p>La aplicación calcula la demanda de alumbrado, tomas generales, circuitos de cocina y lavandería según los tramos de 220.42. Introduce los VA de demanda ya evaluados conforme a la Parte III. Incluye factores de enseres, secadoras, cocina, climatización, motores, cargas continuas y EVSE si aplican.</p>
+<div class="grid">
+<label>Enseres fijos y cargas dedicadas (VA)<input id="standardAppliance" type="number" min="0" step="any"></label>
+<label>Cocción y secadoras, demanda ya evaluada (VA)<input id="standardCooking" type="number" min="0" step="any"></label>
+<label>Climatización calculada (VA)<input id="standardClimate" type="number" min="0" step="any"></label>
+<label>Motores y otras cargas o ajustes (VA)<input id="standardOther" type="number" min="0" step="any"></label>
+</div>
+<details>
+<summary>Calcular la demanda de una sola estufa y una sola secadora</summary>
+<p>Usa esta opción para una estufa doméstica de hasta 12 kW y una secadora doméstica eléctrica. Introduce 0 cuando el equipo no exista. El botón reemplaza el subtotal de cocción y secadoras.</p>
+<div class="grid">
+<label>Estufa única, potencia de placa (kW)<input id="singleRange" type="number" min="0" max="12" step="any" value="0"></label>
+<label>Secadora única, potencia de placa (VA)<input id="singleDryer" type="number" min="0" step="any" value="0"></label>
+</div>
+<button id="applyCooking" class="secondary">Aplicar al subtotal</button>
+<p id="cookingStatus" role="status"></p>
+</details>
+<label><input id="standardReviewed" type="checkbox"> Confirmo que los subtotales incluyen todas las cargas y ajustes aplicables. Introduje 0 donde no corresponde carga.</label>
+</section><section><h2>Resultados residenciales</h2><div class="grid metrics"><div class="metric"><small>Carga conectada</small><strong id="connected"></strong></div><div class="metric"><small>Demanda estimada</small><strong id="demand"></strong></div><div class="metric"><small>kW estimados</small><strong id="kw"></strong></div><div class="metric"><small>Corriente equivalente</small><strong id="amps"></strong></div></div><p id="capacity"></p><div class="bar"><i id="bar"></i></div><p id="warning"></p><label>Resumen de cálculo<textarea id="summary" rows="5" readonly></textarea></label><label>Observaciones<textarea id="notes" rows="3"></textarea></label><p>Traspaso al censo residencial LUMA disponible para el método opcional con aire acondicionado de solo frío y sin EVSE.</p><button class="secondary" id="transferInspection">Abrir carga en certificaciones</button><button id="copy">Copiar resultados</button><button class="secondary" onclick="window.print()">Imprimir / guardar PDF</button></section><p>El historial y el borrador se guardan localmente en este navegador. Exporta un respaldo para conservar o trasladar el historial.</p><p>Estimación residencial según NEC 2017, 220.82: primeros 10 kVA al 100%, excedente al 40%, más climatización aplicable. Solo para viviendas elegibles con servicio de al menos 100 A. Verifica cargas de placa, requisitos de calefacción, motores, balance de líneas y edición del NEC. No constituye una certificación ni determina el suministro de LUMA. El FP es supuesto, no medido.</p><small id="status"></small><section id="electrical-tools" aria-labelledby="toolsHeading"><h2 id="toolsHeading">Herramientas eléctricas</h2><div id="toolForms"></div></section></main>
 <article id="report" aria-label="Informe de cálculo de carga">
   <header>
     <img src="./logo-rns.jpg" alt="">
-    <div><strong>RNS ELECTRICAL SOLUTIONS PR</strong><h1>Informe de cálculo de carga</h1>Perito Electricista · PE 13674</div>
+    <div><strong>RNS ELECTRICAL SOLUTIONS PR</strong><h1>Informe de cálculo de carga</h1>Perito Electricista · PE 13674 · PPPE-PV-3460</div>
   </header>
   <p id="reportProperty"></p>
-  <p>RNS LoadCalc PRO 2.1 · Método opcional de referencia: NEC 2017, 220.82</p>
+  <p id="reportMethod"></p>
   <h2>Inventario de cargas</h2>
   <table><thead><tr><th>Descripción y base de cálculo</th><th>Carga de entrada</th></tr></thead><tbody id="reportLoads"></tbody></table>
   <h2>Demanda y capacidad</h2>
@@ -49,8 +99,55 @@
   <p>Informe preliminar para revisión profesional. La firma y el sello se incorporan tras verificar el expediente y la instalación.</p>
   <div class="signature">Firma, fecha y sello del Perito Electricista</div>
 </article>
-<script>
-const $=id=>document.getElementById(id);const defaults=[['Estufa eléctrica',10000,true],['Nevera',600,true],['Calentador de tanque',4500,true],['Microondas fijo',1500,true],['Secadora eléctrica',5000,true],['Calentador de línea',10000,false],['Bomba de agua',1000,false],['Lavaplatos',1200,false],['Triturador',750,false],['Horno separado',4000,false],['Cargador EV',7200,false]];let equipment=defaults.map(x=>[...x]);let ac=[[12000,2,1200],[18000,0,1800],[24000,0,2400],[36000,0,3600]];const fields=['address','inspectionDate','edition','hasEV','eligibleSupply','hvacExclusive','notes','client','area','service','voltage','fp','kitchen','laundry','laundryRequired','heat','heatMode','compressor','pumpCooling'];try{let s=JSON.parse(localStorage.getItem('rns-load-v1'));if(s){equipment=s.equipment;ac=s.ac;fields.forEach(k=>{if(s.fields?.[k]!=null) { const input = $(k); if(input.type==='checkbox') input.checked=s.fields[k]===true; else input.value=s.fields[k]; }})}}catch(e){}function num(v){const value=Number(v);return Number.isFinite(value)?Math.max(0,value):0}function render(){ $('items').replaceChildren();equipment.forEach((e,i)=>{let r=document.createElement('div');r.className='item';let c=document.createElement('input');c.type='checkbox';c.checked=e[2];c.setAttribute('aria-label',e[0]);c.onchange=()=>{e[2]=c.checked;calc()};let l=document.createElement('span');l.textContent=e[0];let n=document.createElement('input');n.type='number';n.min=0;n.step='any';n.value=e[1];n.setAttribute('aria-label',e[0]+' VA');n.oninput=()=>{e[1]=n.value;calc()};r.append(c,l,n);$('items').append(r)});$('air').replaceChildren();ac.forEach(a=>{let r=document.createElement('div');r.className='grid';r.style.marginTop='12px';let l=document.createElement('label');l.textContent=a[0].toLocaleString()+' BTU · cantidad';let n=document.createElement('input');n.type='number';n.min=0;n.step=1;n.value=a[1];n.oninput=()=>{a[1]=n.value;calc()};l.append(n);let l2=document.createElement('label');l2.textContent='VA por unidad';let v=document.createElement('input');v.type='number';v.min=0;v.step='any';v.value=a[2];v.oninput=()=>{a[2]=v.value;calc()};l2.append(v);r.append(l,l2);$('air').append(r)});calc()}
+<script src="./inspections.js"></script><script src="./onedrive.js"></script><script>
+const $=id=>document.getElementById(id);const defaults=[['Estufa eléctrica',10000,true],['Nevera',600,true],['Calentador de tanque',4500,true],['Microondas fijo',1500,true],['Secadora eléctrica',5000,true],['Calentador de línea',10000,false],['Bomba de agua',1000,false],['Lavaplatos',1200,false],['Triturador',750,false],['Horno separado',4000,false],['Cargador EV',7200,false]];const defaultAC = [[12000,2,1200],[18000,0,1800],[24000,0,2400],[36000,0,3600]];
+let equipment, ac, activeRecord = null;
+const standardFields = ['standardAppliance','standardCooking','standardClimate','standardOther'];
+const fields=['address','inspectionDate','edition','method','hasEV','eligibleSupply','hvacExclusive',
+  'standardReviewed',...standardFields,'singleRange','singleDryer','notes','client','area','service','voltage',
+  'fp','kitchen','laundry','laundryRequired','heat','heatMode','compressor','pumpCooling'];
+const draftKey = 'rns-load-v1';
+const defaultFields = Object.fromEntries(fields.map(key => [key, readField(key)]));
+function readField(key) {
+  const input = $(key);
+  return input.type === 'checkbox' ? input.checked : input.value;
+}
+function snapshot() {
+  return {equipment, ac, fields:Object.fromEntries(fields.map(key => [key, readField(key)]))};
+}
+function validSnapshot(value) {
+  const numeric = entry => (typeof entry === 'string' && entry.length <= 40)
+    || (typeof entry === 'number' && Number.isFinite(entry));
+  return value && Array.isArray(value.equipment) && value.equipment.length <= 500
+    && value.equipment.every(row => Array.isArray(row) && typeof row[0] === 'string'
+      && row[0].length > 0 && row[0].length <= 500 && numeric(row[1]) && typeof row[2] === 'boolean'
+      && (row[3] === undefined || row[3] === 'custom'))
+    && Array.isArray(value.ac) && value.ac.length <= 20
+    && value.ac.every(row => Array.isArray(row) && row.length === 3 && row.every(numeric))
+    && value.fields && typeof value.fields === 'object'
+    && fields.every(key => value.fields[key] == null
+      || typeof value.fields[key] === typeof defaultFields[key]);
+}
+function loadSnapshot(data) {
+  const saved = validSnapshot(data) ? data : null;
+  equipment = (saved?.equipment || defaults).map((row,index) =>
+    row[3] || index >= defaults.length ? [...row.slice(0,3),'custom'] : [...row]);
+  ac = (saved?.ac || defaultAC).map(row => [...row]);
+  for (const key of fields) {
+    const input = $(key);
+    const value = saved?.fields[key] ?? defaultFields[key];
+    if (input.type === 'checkbox') input.checked = value;
+    else input.value = value;
+  }
+}
+function num(v){const value=Number(v);return Number.isFinite(value)?Math.max(0,value):0}function render(){ $('items').replaceChildren();equipment.forEach((e,i)=>{let r=document.createElement('div');r.className='item';let c=document.createElement('input');c.type='checkbox';c.checked=e[2];c.setAttribute('aria-label',e[0]);c.onchange=()=>{e[2]=c.checked;calc()};let l=document.createElement('span');l.textContent=e[0];let n=document.createElement('input');n.type='number';n.min=0;n.step='any';n.value=e[1];n.setAttribute('aria-label',e[0]+' VA');n.oninput=()=>{e[1]=n.value;calc()};r.append(c,l,n);
+    if (e[3] === 'custom') {
+      const remove = Object.assign(document.createElement('button'), {type:'button',className:'secondary remove-item',textContent:'Eliminar equipo'});
+      remove.setAttribute('aria-label','Eliminar '+e[0]);
+      remove.onclick = () => {equipment.splice(i,1);render();};
+      r.append(remove);
+    }
+    $('items').append(r)});$('air').replaceChildren();ac.forEach(a=>{let r=document.createElement('div');r.className='grid';r.style.marginTop='12px';let l=document.createElement('label');l.textContent=a[0].toLocaleString()+' BTU · cantidad';let n=document.createElement('input');n.type='number';n.min=0;n.step=1;n.value=a[1];n.oninput=()=>{a[1]=n.value;calc()};l.append(n);let l2=document.createElement('label');l2.textContent='VA por unidad';let v=document.createElement('input');v.type='number';v.min=0;v.step='any';v.value=a[2];v.oninput=()=>{a[2]=v.value;calc()};l2.append(v);r.append(l,l2);$('air').append(r)});calc()}
 function positiveVA(value) {
   return Number.isFinite(Number(value)) && Number(value) > 0;
 }
@@ -103,32 +200,48 @@ function calc(){
   const firstTier = Math.min(b, 10000);
   const remaining = Math.max(0, b - 10000);
   const climate = Math.max(a + pumpCooling, heating ?? 0);
+  const standard = $('method').value === 'standard';
+  $('optionalSupply').hidden = standard;
+  $('optionalEquipment').hidden = standard;
+  $('optionalClimate').hidden = standard;
+  $('standardInputs').hidden = !standard;
+  const generalVA = num($('area').value)*3 + (num($('kitchen').value) + num($('laundry').value))*1500;
+  const standardGeneral = Math.min(generalVA,3000)
+    + Math.min(Math.max(0,generalVA-3000),117000)*0.35
+    + Math.max(0,generalVA-120000)*0.25;
+  const standardVA = standardGeneral + standardFields.reduce((total,key) => total + num($(key).value),0);
+  const standardValid = standardFields.every(validField) && $('standardReviewed').checked;
   const connected = b + a + h + Math.max(pumpCooling, compressor);
-  const d = (firstTier + remaining * 0.4 + climate) / 1000;
+  const d = (standard ? standardVA : firstTier + remaining * 0.4 + climate) / 1000;
   const service = num($('service').value), v = num($('voltage').value), fp = num($('fp').value);
   const amps = d*1000/v, ratio = amps/service;
   const loadsValid = Number.isFinite(b+a+h+Math.max(pumpCooling,compressor)) && equipmentValid && airValid && heatingValid && laundryValid;
-  const ok = loadsValid && hvacValid && !ev && $('edition').value === '2017' && $('eligibleSupply').checked && service>=100 && (v===240 || v===208)
-    && num($('area').value)>0 && validField('area') && num($('kitchen').value)>=2 && validField('kitchen');
+  const commonValid = $('edition').value === '2017' && (v===240 || v===208)
+    && num($('area').value)>0 && validField('area') && validField('kitchen') && laundryValid;
+  const ok = commonValid && (standard ? standardValid && Number.isFinite(standardVA)
+    : loadsValid && hvacValid && !ev && $('eligibleSupply').checked && service>=100);
   const fpValid = validField('fp');
-  const f = n => n.toFixed(2);
+  const f = n => new Intl.NumberFormat('en-US', {
+    minimumFractionDigits:2, maximumFractionDigits:2, useGrouping:false
+  }).format(n);
   const kva = n => f(n / 1000) + ' kVA';
   const warnings = [];
   if (!fpValid) warnings.push('Introduce un factor de potencia válido para estimar kW.');
-  if (service < 100) warnings.push('60 A queda fuera de 220.82. Evalúa el método y los requisitos aplicables al expediente por separado.');
+  if (service < 100) warnings.push(standard ? '60 A: verifica si se permite esta capacidad para el servicio existente.' : '60 A queda fuera de 220.82. Evalúa el método estándar y la capacidad admisible del servicio.');
   if ($('edition').value !== '2017') warnings.push('Confirma si NEC 2017 aplica al expediente. Otras ediciones requieren revisión.');
-  if (!$('eligibleSupply').checked) warnings.push('Confirma la configuración y ampacidad del suministro de la vivienda.');
+  if (!standard && (!$('eligibleSupply').checked)) warnings.push('Confirma la configuración y ampacidad del suministro de la vivienda.');
   if (!validField('area') || num($('area').value) <= 0 || !validField('kitchen')) warnings.push('Introduce un área positiva y al menos dos circuitos pequeños de cocina.');
   if (ok && ratio > 1) warnings.push('La demanda excede la capacidad nominal.');
-  if (equipment[2]?.[2] && equipment[5]?.[2]) warnings.push('Verifica si existen ambos calentadores.');
-  if (ev) warnings.push('EVSE requiere cálculo separado según el artículo 625 y la edición aplicable. Verifica placa, carga continua, protección y gestión de carga si corresponde.');
-  if (!equipmentValid) warnings.push('Introduce VA mayores que cero para cada enser marcado.');
-  if (!airValid) warnings.push('Usa cantidades enteras y VA mayores que cero para las unidades de refrigeración activas.');
-  if (!heatingValid) warnings.push('Revisa el tipo de calefacción y los VA de placa en cada modo. Usa 0 para cargas que no aplican.');
-  if (!hvacValid) warnings.push('Verifica la simultaneidad de la climatización antes de usar la mayor demanda.');
+  if (!standard && (equipment[2]?.[2] && equipment[5]?.[2])) warnings.push('Verifica si existen ambos calentadores.');
+  if (!standard && (ev)) warnings.push('EVSE requiere cálculo separado según el artículo 625 y la edición aplicable. Verifica placa, carga continua, protección y gestión de carga si corresponde.');
+  if (!standard && (!equipmentValid)) warnings.push('Introduce VA mayores que cero para cada enser marcado.');
+  if (!standard && (!airValid)) warnings.push('Usa cantidades enteras y VA mayores que cero para las unidades de refrigeración activas.');
+  if (!standard && (!heatingValid)) warnings.push('Revisa el tipo de calefacción y los VA de placa en cada modo. Usa 0 para cargas que no aplican.');
+  if (!standard && (!hvacValid)) warnings.push('Verifica la simultaneidad de la climatización antes de usar la mayor demanda.');
   if (!laundryValid) warnings.push('Indica al menos un circuito de lavandería o confirma que aplica una excepción.');
   if (v === 208) warnings.push('208Y/120 V: verifica la carga por línea y neutro por separado.');
-  $('connected').textContent = loadsValid ? kva(connected) : '—';
+  if (standard && !standardValid) warnings.push('Completa y confirma los subtotales de demanda de la Parte III.');
+  $('connected').textContent = !standard && loadsValid ? kva(connected) : '—';
   $('demand').textContent = ok ? f(d) + ' kVA' : '—';
   $('kw').textContent = ok && fpValid ? f(d * fp) + ' kW' : '—';
   $('amps').textContent = ok ? f(amps) + ' A' : '—';
@@ -140,7 +253,9 @@ function calc(){
   $('bar').style.width = ok ? Math.min(100, ratio*100) + '%' : '0%';
   $('bar').style.background = ratio > 1 ? '#ff7777' : '#e9bd62';
   $('warning').textContent = warnings.join(' ');
-  $('summary').value = [$('client').value || 'Residencia', 'Estimación preliminar · NEC 2017, 220.82',
+  const methodLabel = standard ? 'Método estándar · NEC 2017, Parte III' : 'Método opcional · NEC 2017, 220.82';
+  $('reportMethod').textContent = methodLabel;
+  $('summary').value = [$('client').value || 'Residencia', 'Estimación preliminar · ' + methodLabel,
     ok ? $('demand').textContent + ' · ' + $('kw').textContent + ' · ' + $('amps').textContent + ' equivalentes' : $('capacity').textContent,
     service + ' A · ' + v + ' V entre líneas · ' + warnings.join(' ')].join('\n');
 
@@ -157,15 +272,20 @@ function calc(){
   if (compressor) loads.push(['Bomba de calor · compresor en calefacción', kva(compressor)]);
   if (ev) loads.push(['EVSE · requiere evaluación separada', 'En revisión']);
   if (h) loads.push(['Calefacción · ' + $('heatMode').selectedOptions[0].textContent.trim(), kva(h)]);
-  reportRows('reportLoads', loads);
+  const standardLabels = ['Enseres y cargas dedicadas', 'Cocción y secadoras', 'Climatización', 'Motores, otras cargas y ajustes'];
+  reportRows('reportLoads', standard ? loads.slice(0,3) : loads);
   const heatFactors = {central:'65% central', four:'40% independiente', full:'100% continua',
     pump:'100% compresor', pumpTogether:'100% compresor + 65% auxiliar',
     pumpLockout:'mayor de 100% compresor y 65% auxiliar por bloqueo'};
-  reportRows('reportDemand', [
+  const optionalRows = [
     ['Carga conectada de referencia · inventario de placa', $('connected').textContent],
     ['Primer tramo de carga general · hasta 10 kVA al 100%', ok ? kva(firstTier) : '—'],
     ['Excedente de carga general · ' + kva(remaining) + ' al 40%', ok ? kva(remaining*0.4) : '—'],
     ['Refrigeración al 100% / calefacción (' + (heatFactors[$('heatMode').value] || 'sin carga') + ') · se usa la mayor', ok ? kva(a+pumpCooling) + ' / ' + kva(heating) + ' → ' + kva(climate) : '—'],
+  ];
+  const standardRows = [['Alumbrado, tomas y circuitos · tramos 220.42',ok ? kva(standardGeneral) : '—'],
+    ...standardFields.map((key,index) => [standardLabels[index]+' · subtotal evaluado', validField(key) ? kva(num($(key).value)) : '—'])];
+  reportRows('reportDemand', [...(standard ? standardRows : optionalRows),
     ['Demanda estimada · potencia aparente', $('demand').textContent],
     ['Potencia activa estimada · FP ' + (fpValid ? fp : 'sin dato'), $('kw').textContent],
     ['Corriente equivalente a ' + v + ' V entre líneas', $('amps').textContent],
@@ -173,23 +293,180 @@ function calc(){
     ['Margen equivalente (capacidad − demanda) · utilización', ok ? kva(margin) + ' · ' + f(ratio*100) + '%' : '—']
   ]);
   $('reportProperty').textContent = [
+    'Informe · ' + (activeRecord ? inspections.numberLabel(activeRecord.number) : 'Borrador'),
     'Cliente o referencia · ' + ($('client').value.trim() || 'Sin indicar'),
     'Propiedad · ' + ($('address').value.trim() || 'Sin indicar'),
     'Fecha · ' + ($('inspectionDate').value || 'Sin indicar')
   ].join('\n');
   $('reportWarnings').textContent = warnings.join(' ');
+  $('transferInspection').disabled = !ok || standard || h > 0 || compressor > 0 || pumpCooling > 0;
   $('reportNotes').textContent = $('notes').value.trim() || 'Sin observaciones registradas.';
   try {
-    localStorage.setItem('rns-load-v1', JSON.stringify({equipment,ac,fields:Object.fromEntries(fields.map(k => {
-      const input = $(k);
-      return [k, input.type === 'checkbox' ? input.checked : input.value];
-    }))}));
+    localStorage.setItem(draftKey, JSON.stringify({...snapshot(),activeId:activeRecord?.id}));
     $('status').textContent = 'Datos guardados en este navegador.';
   } catch {
     $('status').textContent = 'Este navegador no permite guardar datos localmente.';
   }
 }
-fields.forEach(k=>$(k).addEventListener('input',calc));$('add').onclick=()=>{let name=prompt('Nombre del equipo fijo');if(name?.trim()){equipment.push([name.trim(),'',true]);render()}};$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('summary').value);$('copy').textContent='Copiado ✓'}catch(e){$('summary').focus();$('summary').select();$('copy').textContent='Selecciona y copia el texto'}};$('reset').onclick=()=>{if(confirm('¿Borrar los datos de esta inspección?')){try{localStorage.removeItem('rns-load-v1')}catch(e){}location.reload()}};render();</script><script>
+fields.forEach(key => $(key).addEventListener('input',calc));
+$('applyCooking').onclick = () => {
+  if (!validField('singleRange') || !validField('singleDryer')) {
+    $('cookingStatus').textContent = 'Revisa las potencias de placa y el límite de 12 kW.';
+    return;
+  }
+  const range = num($('singleRange').value);
+  const dryer = num($('singleDryer').value);
+  const rangeVA = range > 8.75 ? 8000 : range * 1000;
+  const dryerVA = dryer > 0 ? Math.max(dryer,5000) : 0;
+  $('standardCooking').value = rangeVA + dryerVA;
+  $('standardReviewed').checked = false;
+  $('cookingStatus').textContent = 'Estufa: '+rangeVA+' VA (220.55). Secadora: '+dryerVA+' VA (220.54).';
+  calc();
+};
+$('add').onclick = () => {
+  const name = prompt('Nombre del equipo fijo')?.trim();
+  if (name) { equipment.push([name.slice(0,500),'',true,'custom']); render(); }
+};
+$('copy').onclick = async () => {
+  try {
+    await navigator.clipboard.writeText($('summary').value);
+    $('copy').textContent='Copiado';
+  } catch {
+    $('summary').focus();
+    $('summary').select();
+  }
+};
+$('transferInspection').onclick = () => {
+  if (!$('client').value.trim() || !$('address').value.trim() || !$('inspectionDate').value) {
+    historyStatus('Completa cliente, dirección y fecha antes de traspasar el censo.');
+    $('client').focus();
+    return;
+  }
+  const line = (name,group,qty,unit,fraction=false) => ({name,group,qty,unit,fraction,mode:'va',seer:0,basis:'RNS Electrical Tools PRO'});
+  const rows = [
+    line('Alumbrado General','basic',num($('area').value),3,true),
+    line('Enseres Pequeños','basic',num($('kitchen').value),1500),
+    line('Lavandería','basic',num($('laundry').value),1500),
+    ...equipment.filter(e=>e[2]).map(e=>line(e[0],'basic',1,num(e[1]))),
+    ...ac.filter(row=>num(row[1])>0).map(([btu,count,va])=>({
+      ...line('Refrigeración '+btu+' BTU/h','ac',num(count),num(va)),capacity:num(btu)
+    }))
+  ].filter(row=>row.qty>0);
+  try {
+    sessionStorage.setItem('rns-transfer-inspection',JSON.stringify({
+      fields:snapshot().fields,rows,title:activeRecord ? inspections.numberLabel(activeRecord.number) : 'Censo residencial'
+    }));
+    location.assign('./certificaciones/?traspaso=1');
+  } catch { historyStatus('El navegador no pudo preparar el traspaso.'); }
+};
+function historyStatus(message) { $('historyStatus').textContent = message; }
+function refreshHistory() {
+  const query = $('historyFilter').value.trim().toLocaleLowerCase();
+  const saved = inspections.read().records.sort((a,b) => b.number-a.number);
+  const options = saved.flatMap(record => {
+    const label = [record.snapshot.fields.client || 'Sin cliente',
+      record.snapshot.fields.address, inspections.numberLabel(record.number)].filter(Boolean).join(' · ');
+    return label.toLocaleLowerCase().includes(query) ? [new Option(label,record.id)] : [];
+  });
+  $('historySelect').replaceChildren(...options);
+  if (options.some(option => option.value === activeRecord?.id)) $('historySelect').value = activeRecord.id;
+  $('openInspection').disabled = options.length === 0;
+  $('inspectionId').textContent = activeRecord ? inspections.numberLabel(activeRecord.number) : 'Borrador sin guardar';
+}
+function localWrite(action) {
+  return navigator.locks ? navigator.locks.request('rns-inspections-v1',action) : action();
+}
+$('saveInspection').onclick = async () => {
+  if (!$('client').value.trim()) {
+    historyStatus('Indica un cliente o referencia antes de guardar.');
+    $('client').focus();
+    return;
+  }
+  $('saveInspection').disabled = true;
+  try {
+    const draft = structuredClone(snapshot());
+    activeRecord = await localWrite(() => inspections.save(draft,activeRecord?.id));
+    refreshHistory();
+    calc();
+    historyStatus('Inspección guardada.');
+  } catch { historyStatus('El navegador no pudo guardar la inspección.'); }
+  finally { $('saveInspection').disabled = false; }
+};
+function draftChanged() {
+  return JSON.stringify(snapshot()) !== JSON.stringify(activeRecord?.snapshot || {
+    equipment:defaults, ac:defaultAC, fields:defaultFields
+  });
+}
+$('openInspection').onclick = () => {
+  const selected = inspections.read().records.find(record => record.id === $('historySelect').value);
+  if (!selected || (draftChanged() && !confirm('¿Abrir la inspección guardada y reemplazar el borrador actual?'))) return;
+  activeRecord = selected;
+  loadSnapshot(selected.snapshot);
+  refreshHistory();
+  render();
+  historyStatus('Inspección abierta.');
+};
+$('newInspection').onclick = () => {
+  if (draftChanged() && !confirm('¿Iniciar otra inspección y descartar los cambios del borrador?')) return;
+  activeRecord = null;
+  loadSnapshot(null);
+  refreshHistory();
+  render();
+  historyStatus('Nueva inspección iniciada.');
+};
+$('historyFilter').addEventListener('input',refreshHistory);
+$('exportInspections').onclick = async () => {
+  try { historyStatus(await inspections.exportBackup()); }
+  catch { historyStatus('El navegador no pudo exportar el respaldo.'); }
+};
+$('importInspections').onchange = async event => {
+  const file = event.target.files[0];
+  if (!file) return;
+  try {
+    if (file.size > 15_000_000) throw Error('El archivo supera el tamaño permitido.');
+    const incoming = JSON.parse(await file.text());
+    await localWrite(() => inspections.merge(incoming,validSnapshot));
+    refreshHistory();
+    historyStatus('Respaldo importado. Se conservaron las inspecciones locales existentes.');
+  } catch { historyStatus('El archivo no es un respaldo compatible o no se pudo guardar.'); }
+  finally { event.target.value = ''; }
+};
+let savedDraft;
+try {
+  savedDraft = JSON.parse(localStorage.getItem(draftKey));
+  activeRecord = inspections.read().records.find(record => record.id === savedDraft?.activeId) || null;
+  refreshHistory();
+} catch {
+  historyStatus('El historial local no está disponible.');
+}
+loadSnapshot(savedDraft);
+render();
+$('connectOneDrive').onclick = async () => {
+  try { await oneDriveBackup.connect($('oneDriveClient').value); }
+  catch (error) { $('oneDriveStatus').textContent = error.message; }
+};
+$('uploadOneDrive').onclick = async () => {
+  $('uploadOneDrive').disabled = true;
+  try {
+    const histories = [['inspecciones',inspections.read()]];
+    const certificates = localStorage.getItem('rns-certificaciones-v1');
+    if (certificates) histories.push(['certificaciones',JSON.parse(certificates)]);
+    const uploaded = await oneDriveBackup.upload(histories);
+    $('oneDriveStatus').textContent = 'OneDrive guardó: '+uploaded.join(', ')+'.';
+  } catch (error) { $('oneDriveStatus').textContent = error.message; }
+  finally { $('uploadOneDrive').disabled = false; }
+};
+oneDriveBackup.callback().then(connected => {
+  if (connected) {
+    $('cloudBackup').open = true;
+    $('uploadOneDrive').disabled = false;
+    $('oneDriveStatus').textContent = 'OneDrive conectado. Puedes subir los respaldos.';
+  }
+}).catch(error => {
+  $('cloudBackup').open = true;
+  $('oneDriveStatus').textContent = error.message;
+});
+</script><script>
 if ("serviceWorker" in navigator && location.protocol !== "file:") {
   window.addEventListener("load", () => {
     navigator.serviceWorker.register("./sw.js").catch(error => {
@@ -198,4 +475,4 @@ if ("serviceWorker" in navigator && location.protocol !== "file:") {
   });
 }
 </script>
-</body></html>
+<script src="./tools.js"></script></body></html>
