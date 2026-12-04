@@ -1,4 +1,4 @@
-const cacheName = "rns-loadcalc-ca26d135738c";
+const cacheName = "rns-loadcalc-62752e30ed45";
 const base = self.registration.scope;
 const assets = ["./", "./index.html", "./manifest.webmanifest",
   "./icon-180.png", "./icon-192.png", "./icon-512.png"];
