@@ -1,7 +1,7 @@
-const cacheName = "rns-loadcalc-62752e30ed45";
+const cacheName = "rns-loadcalc-2.1";
 const base = self.registration.scope;
 const assets = ["./", "./index.html", "./manifest.webmanifest",
-  "./icon-180.png", "./icon-192.png", "./icon-512.png"];
+  "./icon-180.png", "./icon-192.png", "./icon-512.png", "./logo-rns.jpg"];
 const urls = new Set(assets.map(path => new URL(path, base).href));
 
 self.addEventListener("install", event => {
@@ -17,9 +17,14 @@ self.addEventListener("activate", event => {
 self.addEventListener("fetch", event => {
   if (event.request.method !== "GET") return;
   const url = new URL(event.request.url);
-  if (event.request.mode === "navigate" && new URL("./", url).href === base) {
-    event.respondWith(fetch(event.request).catch(async () =>
-      (await caches.open(cacheName)).match(new URL("./index.html", base))));
+  if (event.request.mode === "navigate" && urls.has(url.origin + url.pathname)) {
+    const network = fetch(event.request).catch(() => null);
+    event.respondWith((async () => {
+      const response = await network;
+      if (response?.ok) return response;
+      const cached = await (await caches.open(cacheName)).match(new URL("./index.html", base));
+      return cached || response || Response.error();
+    })());
     return;
   }
   if (urls.has(url.href)) {
