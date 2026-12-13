@@ -59,21 +59,23 @@ function makePDF(title, sections){
 }
 if(typeof module!=='undefined')module.exports=makePDF;
 
-// Fit the widget's stored appearance and its default appearance for PDF viewers
-// that regenerate editable fields, including the iPhone preview.
-function fitPDFText(field, text, font){
+// Keep populated values in the page content so PDF viewers cannot reflow them.
+// Blank fields and the spaces for signing remain available in the original form.
+function placePDFText(page,form,field,text,font,baseline){
  const printable=Array.from(String(text),character=>{
    try{font.encodeText(character);return character}catch{return '?'}
  }).join('');
- field.setText(printable);
- const widgets=field.acroField.getWidgets();
- if(!widgets.length)return;
- const rects=widgets.map(widget=>widget.getRectangle());
- const width=Math.min(...rects.map(rect=>rect.width))-7;
- const height=Math.min(...rects.map(rect=>rect.height))-5;
- const textWidth=font.widthOfTextAtSize(printable,1);
- const size=Math.min(9,width/Math.max(textWidth,1),height/font.heightAtSize(1));
- if(size<=0)throw Error('El campo PDF no tiene espacio suficiente: '+field.getName());
- field.acroField.setDefaultAppearance('/Helvetica '+size.toFixed(4)+' Tf 0 g');
+ const rects=field.acroField.getWidgets().map(widget=>widget.getRectangle());
+ for(const rect of rects){
+   const unitWidth=font.widthOfTextAtSize(printable,1);
+   const size=Math.min(8.5,(rect.width-6)/Math.max(unitWidth,1),
+     (rect.height-baseline-0.6)/font.heightAtSize(1,{descender:false}));
+   if(!printable||size<=0)continue;
+   const width=unitWidth*size;
+   const align=field.getAlignment();
+   const x=align===1?rect.x+(rect.width-width)/2:align===2?rect.x+rect.width-width-3:rect.x+3;
+   page.drawText(printable,{x,y:rect.y+baseline,font,size});
+ }
  field.updateAppearances(font);
+ form.removeField(field);
 }

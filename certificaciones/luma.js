@@ -13,7 +13,7 @@ async function makeLumaPDF(job, client, result, detail) {
  const fields = form.getFields();
  const format = n => new Intl.NumberFormat('es-PR',{maximumFractionDigits:3}).format(n);
  function set(name, value){
-   fitPDFText(form.getTextField(name),value,font);
+   placePDFText(pdf.getPage(0),form,form.getTextField(name),value,font,4.5);
  }
  function partial(fragment, value){
    const field = fields.find(f => f.getName().includes(fragment));

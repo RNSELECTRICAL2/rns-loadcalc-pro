@@ -1,4 +1,4 @@
-const cacheName = "rns-loadcalc-electrical-tools-1.2";
+const cacheName = "rns-loadcalc-electrical-tools-1.3";
 const base = self.registration.scope;
 const assets = ["./", "./index.html", "./manifest.webmanifest",
   "./icon-180.png", "./icon-192.png", "./icon-512.png", "./logo-rns.jpg",

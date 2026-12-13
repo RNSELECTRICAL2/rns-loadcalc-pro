@@ -13,7 +13,7 @@ async function makeCertificatePDF(job, client, result, detail) {
    if(!value)return;
    const field=form.getTextField('Text_'+number);
    const line=String(value).replace(/\s+/g,' ').trim();
-   fitPDFText(field,line,font);
+   placePDFText(pdf.getPage(0),form,field,line,font,7.2);
  }
  Object.entries({
    1:client.name,2:client.address,5:client.phone,6:client.account,7:cert.meter,
@@ -23,7 +23,7 @@ async function makeCertificatePDF(job, client, result, detail) {
  const types={Final:51,Provisional:52,Reinspección:55,Reparación:53,Desuso:54};
  const projects={Industrial:58,Comercial:57,Residencial:59,'Entidad sin fines de lucro o gubernamental':56};
  for(const [key,value] of Object.entries(cert)){
-   if(/^paper(?:3|10|12|15|16|17|18|19|22|2[3-9]|3[0-9]|40|41|43|44|46)$/.test(key))set(key.slice(5),value);
+   if(/^paper(?:3|10|12|16|17|18|19|22|2[3-9]|3[0-9]|40|41|43|44|46)$/.test(key))set(key.slice(5),value);
  }
  const paperChecks=certificationSections.flatMap(s=>s.fields.flatMap(([k,,options])=>k.startsWith('check')&&cert[k]==='yes'?[Number(k.slice(5))]:Array.isArray(options)&&options.some(([v])=>v===cert[k])?[Number(cert[k])]:[]));
  const phase=job.phase==='1'?62:65;
