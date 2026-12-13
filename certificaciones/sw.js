@@ -1,5 +1,5 @@
 'use strict';
-const CACHE='rns-shell-v10-pdf';
+const CACHE='rns-shell-1.2-pdf';
 const SHELL=['index.html','actualizar.html','style.css?v=6','core.js?v=9','pdf.js?v=10','pdf-lib.min.js?v=6','luma.js?v=10','campos-cert.js?v=6','certificacion.js?v=10','app.js?v=9','certificacion-01-22.pdf?v=6','luma-4375.011.pdf?v=6','luma-4375.012.pdf?v=6','manifest.webmanifest','icon-192.png','icon-512.png'];
 const scope=self.registration.scope;
 self.addEventListener('install',event=>{
