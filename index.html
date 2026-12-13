@@ -30,8 +30,9 @@ nav a{color:#e9bd62;display:inline-block;padding:10px 8px 10px 0}
 <label>Buscar por cliente, dirección o número<input id="historyFilter" type="search" autocomplete="off"></label>
 <label>Inspecciones guardadas<select id="historySelect"></select></label>
 <button class="secondary" id="openInspection">Abrir inspección</button>
-<div class="grid"><button class="secondary" id="exportInspections">Exportar respaldo / OneDrive</button>
-<label>Importar respaldo<input id="importInspections" type="file" accept="application/json,.json"></label></div>
+<div class="grid"><button class="secondary" id="exportInspections">Exportar inspecciones</button>
+<button class="secondary" id="exportCertificationBackup">Exportar expedientes de certificación</button>
+<label>Importar respaldo de RNS<input id="importInspections" type="file" accept="application/json,.json"></label></div>
 <details id="cloudBackup">
 <summary>Copia directa a OneDrive personal</summary>
 <p>Conecta una aplicación registrada en Microsoft Entra. Después podrás enviar los JSON con clientes, inspecciones y certificaciones a la carpeta privada de la aplicación en OneDrive.</p>
@@ -99,7 +100,7 @@ nav a{color:#e9bd62;display:inline-block;padding:10px 8px 10px 0}
   <p>Informe preliminar para revisión profesional. La firma y el sello se incorporan tras verificar el expediente y la instalación.</p>
   <div class="signature">Firma, fecha y sello del Perito Electricista</div>
 </article>
-<script src="./inspections.js"></script><script src="./onedrive.js"></script><script>
+<script src="./certificaciones/core.js?v=9"></script><script src="./inspections.js"></script><script src="./onedrive.js"></script><script>
 const $=id=>document.getElementById(id);const defaults=[['Estufa eléctrica',10000,true],['Nevera',600,true],['Calentador de tanque',4500,true],['Microondas fijo',1500,true],['Secadora eléctrica',5000,true],['Calentador de línea',10000,false],['Bomba de agua',1000,false],['Lavaplatos',1200,false],['Triturador',750,false],['Horno separado',4000,false],['Cargador EV',7200,false]];const defaultAC = [[12000,2,1200],[18000,0,1800],[24000,0,2400],[36000,0,3600]];
 let equipment, ac, activeRecord = null;
 const standardFields = ['standardAppliance','standardCooking','standardClimate','standardOther'];
@@ -419,12 +420,30 @@ $('exportInspections').onclick = async () => {
   try { historyStatus(await inspections.exportBackup()); }
   catch { historyStatus('El navegador no pudo exportar el respaldo.'); }
 };
+const certificationStorage = 'rns-certificaciones-v1';
+function readCertifications() {
+  return RNS.validate(JSON.parse(localStorage.getItem(certificationStorage) || '{"schema":1,"clients":[],"jobs":[]}'));
+}
+$('exportCertificationBackup').onclick = async () => {
+  try {
+    historyStatus(await inspections.exportBackup(readCertifications(),'RNS-certificaciones'));
+  } catch { historyStatus('No se pudo exportar el respaldo de certificaciones.'); }
+};
 $('importInspections').onchange = async event => {
   const file = event.target.files[0];
   if (!file) return;
   try {
     if (file.size > 15_000_000) throw Error('El archivo supera el tamaño permitido.');
-    const incoming = JSON.parse(await file.text());
+    const incoming = JSON.parse((await file.text()).replace(/^\uFEFF/,''));
+    if (incoming?.schema === 1) {
+      const merged = await localWrite(() => {
+        const merged = RNS.mergeBackup(readCertifications(),incoming);
+        if (merged.addedJobs || merged.addedClients) localStorage.setItem(certificationStorage,JSON.stringify(merged.data));
+        return merged;
+      });
+      historyStatus(merged.addedJobs+' expedientes de certificación y '+merged.addedClients+' clientes agregados. Consulta Certificaciones para abrirlos.');
+      return;
+    }
     await localWrite(() => inspections.merge(incoming,validSnapshot));
     refreshHistory();
     historyStatus('Respaldo importado. Se conservaron las inspecciones locales existentes.');

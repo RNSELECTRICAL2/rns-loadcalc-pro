@@ -56,6 +56,33 @@ const RNS = (() => {
    }
    return data;
  }
- return {groups,acCapacity,calculate,stage,validate,clientKeys,certKeys};
+ function mergeBackup(current,incoming){
+   validate(current);
+   validate(incoming);
+   const canonical=value=>JSON.stringify(value,(_key,item)=>{
+     if(!item||typeof item!=='object'||Array.isArray(item))return item;
+     return Object.fromEntries(Object.keys(item).sort().map(key=>[key,item[key]]));
+   });
+   const append=(existing,added,project,identity)=>{
+     const entries=new Map(existing.map(item=>[item.id,item]));
+     const ids=new Map();
+     for(const source of added){
+       const item=project(source);
+       const content=canonical(identity(item));
+       let id=item.id;
+       for(let n=1;entries.has(id)&&canonical(identity(entries.get(id)))!==content;n++){
+         id=item.id+':import:'+n;
+       }
+       if(!entries.has(id))entries.set(id,{...item,id});
+       ids.set(source.id,id);
+     }
+     return {items:[...entries.values()],ids};
+   };
+   const clients=append(current.clients,incoming.clients,item=>item,({id,...content})=>content);
+   const jobs=append(current.jobs,incoming.jobs,item=>({...item,client:clients.ids.get(item.client)}),({id,updated,...content})=>content);
+   const data=validate({...current,clients:clients.items,jobs:jobs.items});
+   return {data,addedClients:data.clients.length-current.clients.length,addedJobs:data.jobs.length-current.jobs.length};
+ }
+ return {groups,acCapacity,calculate,stage,validate,mergeBackup,clientKeys,certKeys};
 })();
 if(typeof module!=='undefined')module.exports=RNS;

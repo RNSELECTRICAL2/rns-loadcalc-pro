@@ -16,9 +16,9 @@ function field(name,label,value='',type='text',extra=''){
 }
 function button(label,action,id='',primary=false){return '<button type="button" data-action="'+action+'" data-id="'+h(id)+'" '+(primary?'class="primary"':'')+'>'+h(label)+'</button>'}
 function notify(message){$('#notice').textContent=message;clearTimeout(timer);timer=setTimeout(()=>$('#notice').textContent='',6000)}
-function commit(next,replace=false){
- if(readError&&!replace)throw Error('El almacenamiento requiere restauración desde un respaldo.');
- if(!replace&&JSON.stringify(data)!==(localStorage.getItem(key)||JSON.stringify(empty())))throw Error('El archivo local cambió en otra ventana. Recarga antes de guardar.');
+function commit(next){
+ if(readError)throw Error('No se pudo leer el almacenamiento local. Se conservó la copia existente.');
+ if(JSON.stringify(data)!==(localStorage.getItem(key)||JSON.stringify(empty())))throw Error('El archivo local cambió en otra ventana. Recarga antes de guardar.');
  RNS.validate(next);
  localStorage.setItem(key,JSON.stringify(next));data=next;readError=null;
 }
@@ -40,7 +40,7 @@ function render(){
  document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',String(b.dataset.tab===tab)));
  if(readError&&tab!=='backup'){main.innerHTML='<h1>Almacenamiento local</h1><p>El archivo local no pudo abrirse.</p>'+button('Ir a respaldo','backup');return}
  if(tab==='backup'){
-   main.innerHTML='<h1>Respaldo local</h1><p class="muted">Transfiere expedientes entre Windows y iPhone con una copia JSON.</p><section><h2>Exportar copia</h2><p>'+data.clients.length+' clientes · '+data.jobs.length+' expedientes</p>'+(readError?'':button('Descargar respaldo','export','',true))+'</section><section><h2>Restaurar copia</h2><p>La restauración reemplaza los datos de este dispositivo. Exporta primero una copia del contenido actual.</p><label>Archivo RNS (JSON)<input id="restore" type="file" accept=".json,application/json"></label></section>';
+   main.innerHTML='<h1>Respaldo local</h1><p class="muted">Transfiere expedientes entre Windows y iPhone con una copia JSON.</p><section><h2>Exportar copia</h2><p>'+data.clients.length+' clientes · '+data.jobs.length+' expedientes</p>'+(readError?'':button('Descargar respaldo','export','',true))+'</section><section><h2>Importar expedientes</h2><p>Agrega expedientes y clientes del respaldo. Si hay dos versiones distintas, se conservan ambas.</p><label>Archivo RNS (JSON)<input id="restore" type="file" accept=".json,application/json"></label></section>';
    return;
  }
  if(tab==='clients'){
@@ -165,8 +165,12 @@ main.addEventListener('change',async e=>{
    }
    if(el.id!=='restore'||!el.files.length)return;
    if(el.files[0].size>15*1024*1024)throw Error('El respaldo supera 15 MB.');
-   const next=RNS.validate(JSON.parse(await el.files[0].text()));
-   if(confirm('Restaurar '+next.clients.length+' clientes y '+next.jobs.length+' expedientes. ¿Reemplazar los datos locales?')){commit(next,true);render();notify('Respaldo restaurado.')}
+   const incoming=JSON.parse((await el.files[0].text()).replace(/^\uFEFF/,''));
+   if(incoming?.version===1&&Array.isArray(incoming.records))throw Error('Este respaldo es de inspecciones. Impórtalo desde Electrical Tools PRO.');
+   if(readError)throw Error('No se pudo leer el almacenamiento local. Se conservó la copia existente.');
+   const merged=RNS.mergeBackup(data,incoming);
+   if(merged.addedJobs||merged.addedClients){commit(merged.data);render();}
+   notify(merged.addedJobs+' expedientes y '+merged.addedClients+' clientes agregados. Se conservaron los datos locales.');
  }catch(err){notify(err.message)}finally{if(el.id==='restore')el.value=''}
 });
 main.addEventListener('submit',e=>{

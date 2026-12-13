@@ -36,9 +36,9 @@ const inspections = (() => {
     write(data);
   }
 
-  async function exportBackup() {
-    const data = JSON.stringify(read(), null, 2);
-    const filename = 'RNS-respaldo-' + new Date().toISOString().slice(0, 10) + '.json';
+  async function exportBackup(backup = read(), prefix = 'RNS-respaldo') {
+    const data = JSON.stringify(backup, null, 2);
+    const filename = prefix + '-' + new Date().toISOString().slice(0, 10) + '.json';
     const file = new File([data], filename, {type:'application/json'});
     if (navigator.canShare?.({files:[file]})) {
       try {

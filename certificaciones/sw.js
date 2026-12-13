@@ -1,6 +1,6 @@
 'use strict';
-const CACHE='rns-shell-v8-tools';
-const SHELL=['index.html','actualizar.html','style.css?v=6','core.js?v=6','pdf.js?v=6','pdf-lib.min.js?v=6','luma.js?v=6','campos-cert.js?v=6','certificacion.js?v=6','app.js?v=6','certificacion-01-22.pdf?v=6','luma-4375.011.pdf?v=6','luma-4375.012.pdf?v=6','manifest.webmanifest','icon-192.png','icon-512.png'];
+const CACHE='rns-shell-v9-transfer';
+const SHELL=['index.html','actualizar.html','style.css?v=6','core.js?v=9','pdf.js?v=6','pdf-lib.min.js?v=6','luma.js?v=6','campos-cert.js?v=6','certificacion.js?v=6','app.js?v=9','certificacion-01-22.pdf?v=6','luma-4375.011.pdf?v=6','luma-4375.012.pdf?v=6','manifest.webmanifest','icon-192.png','icon-512.png'];
 const scope=self.registration.scope;
 self.addEventListener('install',event=>{
  event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(
