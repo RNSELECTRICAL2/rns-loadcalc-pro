@@ -12,12 +12,8 @@ async function makeLumaPDF(job, client, result, detail) {
  const bold = await pdf.embedFont(StandardFonts.HelveticaBold);
  const fields = form.getFields();
  const format = n => new Intl.NumberFormat('es-PR',{maximumFractionDigits:3}).format(n);
- const writable = s => Array.from(String(s), c => {
-   try {font.encodeText(c);return c;} catch {return '?';}
- }).join('');
  function set(name, value){
-   const field = form.getTextField(name);
-   field.setText(writable(value));
+   fitPDFText(form.getTextField(name),value,font);
  }
  function partial(fragment, value){
    const field = fields.find(f => f.getName().includes(fragment));
@@ -94,7 +90,6 @@ async function makeLumaPDF(job, client, result, detail) {
  }
  set('VA  1000',format(result.total));
  set('kVA',format(result.total/1000));
- form.updateFieldAppearances(font);
  const first=pdf.getPage(0);
  const top=first.getHeight();
  const stamp='BORRADOR PARA REVISIÓN'+(result.estimated?' | ESTIMACIÓN POR SEER':'')+' | VER ANEXO DE CÁLCULO';

@@ -58,3 +58,22 @@ function makePDF(title, sections){
  return new Blob([pdf],{type:'application/pdf'});
 }
 if(typeof module!=='undefined')module.exports=makePDF;
+
+// Fit the widget's stored appearance and its default appearance for PDF viewers
+// that regenerate editable fields, including the iPhone preview.
+function fitPDFText(field, text, font){
+ const printable=Array.from(String(text),character=>{
+   try{font.encodeText(character);return character}catch{return '?'}
+ }).join('');
+ field.setText(printable);
+ const widgets=field.acroField.getWidgets();
+ if(!widgets.length)return;
+ const rects=widgets.map(widget=>widget.getRectangle());
+ const width=Math.min(...rects.map(rect=>rect.width))-7;
+ const height=Math.min(...rects.map(rect=>rect.height))-5;
+ const textWidth=font.widthOfTextAtSize(printable,1);
+ const size=Math.min(9,width/Math.max(textWidth,1),height/font.heightAtSize(1));
+ if(size<=0)throw Error('El campo PDF no tiene espacio suficiente: '+field.getName());
+ field.acroField.setDefaultAppearance('/Helvetica '+size.toFixed(4)+' Tf 0 g');
+ field.updateAppearances(font);
+}

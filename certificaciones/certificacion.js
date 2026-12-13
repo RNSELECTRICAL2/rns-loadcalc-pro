@@ -13,9 +13,7 @@ async function makeCertificatePDF(job, client, result, detail) {
    if(!value)return;
    const field=form.getTextField('Text_'+number);
    const line=String(value).replace(/\s+/g,' ').trim();
-   const printable=Array.from(line,c=>{try{font.encodeText(c);return c}catch{return '?'}}).join('');
-   field.setText(printable);
-   field.updateAppearances(font);
+   fitPDFText(field,line,font);
  }
  Object.entries({
    1:client.name,2:client.address,5:client.phone,6:client.account,7:cert.meter,
